@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Thuy Hue Tran | Media Assistant Intern</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-color: #0f172a; /* Navy Blue */
+        --accent-color: #3b82f6; /* Bright Blue */
+        --text-color: #334155;
+        --bg-light: #f8fafc;
+        --white: #ffffff;
+        --gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --transition: all 0.3s ease-in-out;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        color: var(--text-color);
+        background-color: var(--bg-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Montserrat", sans-serif;
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 2px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: var(--accent-color);
+        color: var(--white);
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+        border: 2px solid var(--accent-color);
+      }
+
+      .btn:hover {
+        background: transparent;
+        color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      /* --- HEADER & NAV --- */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      /* --- HERO SECTION --- */
+      #home {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        background: var(--bg-light);
+        position: relative;
+        padding-top: 70px;
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .hero-text {
+        flex: 1;
+        padding-right: 50px;
+        animation: fadeInLeft 1s ease-out;
+      }
+
+      .hero-text h3 {
+        font-size: 1.5rem;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+      }
+
+      .hero-text h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        max-width: 500px;
+      }
+
+      .hero-img {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        animation: fadeInRight 1s ease-out;
+      }
+
+      .avatar-container {
+        width: 400px;
+        height: 500px; /* Dạng dọc */
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 20px 20px 0px var(--primary-color);
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .avatar-container:hover {
+        transform: translate(-5px, -5px);
+        box-shadow: 25px 25px 0px var(--accent-color);
+      }
+
+      .avatar-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* --- EDUCATION & SKILLS --- */
+      #about {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      .edu-card {
+        background: var(--bg-light);
+        padding: 30px;
+        border-radius: 15px;
+        border-left: 5px solid var(--accent-color);
+        margin-bottom: 20px;
+        transition: var(--transition);
+      }
+
+      .edu-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .skill-tag {
+        padding: 8px 15px;
+        background: #e2e8f0;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      /* --- EXPERIENCE --- */
+      #experience {
+        padding: 100px 0;
+        background: var(--bg-light);
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--primary-color);
+      }
+
+      .timeline-item {
+        padding: 20px 40px;
+        position: relative;
+        background: inherit;
+        margin-bottom: 30px;
+        opacity: 0; /* For animation */
+        transform: translateY(20px);
+        transition: all 0.6s ease;
+      }
+
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: -9px;
+        top: 25px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        border: 3px solid var(--white);
+      }
+
+      .timeline-content {
+        background: var(--white);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-top: 3px solid var(--primary-color);
+      }
+
+      .timeline-date {
+        font-size: 0.9rem;
+        color: var(--accent-color);
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: inline-block;
+      }
+
+      .timeline-content h3 {
+        margin-bottom: 5px;
+      }
+
+      .timeline-content h4 {
+        font-size: 1rem;
+        color: #64748b;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .timeline-content ul {
+        padding-left: 20px;
+      }
+
+      .timeline-content li {
+        list-style-type: disc;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+      }
+
+      /* --- PROJECT / GALLERY --- */
+      /* --- NEW PROJECT SECTION STYLING --- */
+      #projects {
+        padding: 120px 0;
+        /* Nền tối sâu thẳm kết hợp gradient */
+        background: radial-gradient(circle at top right, #1e293b, #0f172a 80%);
+        color: var(--white);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Hiệu ứng đốm sáng trang trí nền */
+      #projects::before {
+        content: "";
+        position: absolute;
+        top: -10%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: var(--accent-color);
+        filter: blur(150px);
+        opacity: 0.2;
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      #projects .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .project-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* Phần text mô tả */
+      .project-header {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .project-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        /* Hiệu ứng chữ chuyển màu gradient */
+        background: linear-gradient(to right, #60a5fa, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+
+      .project-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 8px 20px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 25px;
+        font-size: 0.95rem;
+        color: #e2e8f0;
+      }
+
+      .project-desc {
+        font-size: 1.1rem;
+        color: #cbd5e1;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      /* --- BENTO GRID LAYOUT --- */
+      .gallery-grid {
+        display: grid;
+        /* Chia lưới: 12 cột để dễ tùy biến kích thước */
+        grid-template-columns: repeat(12, 1fr);
+        /* Tự động chiều cao hàng, tối thiểu 200px */
+        grid-auto-rows: minmax(200px, auto);
+        gap: 20px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      /* Hover Effect */
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2); /* Glow nhẹ màu xanh */
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      /* --- Xử lý kích thước ảnh trong lưới --- */
+
+      /* Ảnh dọc (MC) chiếm 4 cột bên trái, cao 2 hàng */
+      .gallery-item.main-vertical {
+        grid-column: span 4;
+        grid-row: span 2;
+        height: 500px; /* Chiều cao cố định cho đẹp */
+      }
+
+      /* 2 Ảnh nhỏ bên phải trên: Mỗi ảnh chiếm 4 cột (tổng 8) */
+      .gallery-item.small-box {
+        grid-column: span 4;
+        height: 240px;
+      }
+
+      /* Ảnh ngang dài bên phải dưới: Chiếm trọn 8 cột bên phải */
+      .gallery-item.wide-box {
+        grid-column: span 8;
+        height: 240px;
+      }
+
+      /* Overlay chữ trên ảnh */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.2) 60%,
+          transparent 100%
+        );
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 25px;
+        transition: opacity 0.3s ease;
+      }
+
+      .gallery-item:hover .overlay {
+        opacity: 1;
+      }
+
+      .overlay h4 {
+        color: var(--white);
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        transform: translateY(10px);
+        transition: transform 0.3s ease;
+      }
+
+      .overlay p {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        transform: translateY(10px);
+        transition: transform 0.3s ease 0.1s;
+      }
+
+      .gallery-item:hover .overlay h4,
+      .gallery-item:hover .overlay p {
+        transform: translateY(0);
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 900px) {
+        .gallery-grid {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .gallery-item.main-vertical,
+        .gallery-item.small-box,
+        .gallery-item.wide-box {
+          grid-column: auto;
+          grid-row: auto;
+          width: 100%;
+          height: 300px; /* Chiều cao đều nhau trên mobile */
+        }
+
+        .project-title {
+          font-size: 2.2rem;
+        }
+      }
+
+      /* --- CERTIFICATES --- */
+      #certificates {
+        padding: 80px 0;
+        background: var(--white);
+      }
+
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .cert-card {
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: 0.3s;
+      }
+
+      .cert-card:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-5px);
+        background: #f0f9ff;
+      }
+
+      .cert-icon {
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      /* --- CONTACT --- */
+      #contact {
+        padding: 80px 0;
+        background: #0f172a
+          url("https://res.cloudinary.com/dos914bk9/image/upload/v1764867817/event_ots4bm.jpg")
+          no-repeat center center/cover;
+        background-blend-mode: overlay;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .contact-box {
+        background: rgba(15, 23, 42, 0.9);
+        padding: 50px;
+        border-radius: 20px;
+        display: inline-block;
+        max-width: 600px;
+        width: 100%;
+        backdrop-filter: blur(5px);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .contact-item i {
+        color: var(--accent-color);
+        font-size: 1.3rem;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background: #020617;
+        color: #94a3b8;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 0.9rem;
+      }
+
+      /* --- LIGHTBOX MODAL --- */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .lightbox.active {
+        display: flex;
+        opacity: 1;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 5px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      }
+      .close-lightbox {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        color: white;
+        font-size: 40px;
+        cursor: pointer;
+      }
+
+      /* --- MEDIA QUERIES --- */
+      @media (max-width: 900px) {
+        .hero-content {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .hero-text {
+          padding-right: 0;
+          margin-top: 30px;
+        }
+        .hero-text p {
+          margin: 0 auto 30px;
+        }
+        .avatar-container {
+          width: 300px;
+          height: 380px;
+          box-shadow: 10px 10px 0px var(--primary-color);
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .timeline::before {
+          left: 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .gallery-item.vertical {
+          grid-row: span 1;
+          height: 250px;
+        }
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+        .nav-links {
+          display: none; /* Simple hiding for demo, normally add hamburger menu */
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+      <img id="lightbox-img" src="" alt="Full Image" />
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">Hue Tran.</div>
+          <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Gallery</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h3>Hello, I am</h3>
+          <h1>LE THUY<br />HUE TRAN</h1>
+          <p>
+            Media Assistant Intern | Communication Specialist<br />
+            Dedicated to creating impactful content and managing seamless
+            events. A final-year student with a passion for International
+            Relations & Communications.
+          </p>
+          <a href="#contact" class="btn">Contact Me</a>
+          <a
+            href="#experience"
+            class="btn"
+            style="
+              background: transparent;
+              color: var(--text-color);
+              border-color: var(--text-color);
+              margin-left: 10px;
+            "
+            >My Works</a
+          >
+        </div>
+        <div class="hero-img">
+          <div class="avatar-container">
+            <img
+              src="https://res.cloudinary.com/dos914bk9/image/upload/v1764867811/ava_lu69ok.jpg"
+              alt="Le Thuy Hue Tran"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / EDUCATION SECTION -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <!-- Education -->
+          <div>
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div style="margin-top: 20px">
+              <div class="edu-card">
+                <h4>University of Foreign Languages & IT (HUFLIT)</h4>
+                <p class="date">2022 - 2026</p>
+                <p>
+                  <strong>Major:</strong> International Relations &
+                  Communications
+                </p>
+                <p><strong>GPA:</strong> 3.6/4.0</p>
+              </div>
+              <div class="edu-card">
+                <h4>Outstanding Achievements</h4>
+                <p>
+                  🏆 Certificate of Outstanding Research Paper "China’s
+                  Debt-Trap Diplomacy in Southeast Asia" (2024)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div>
+            <h3><i class="fas fa-tools"></i> Interests & Skills</h3>
+            <div style="margin-top: 20px">
+              <h4 style="margin-bottom: 10px">Languages & Tools</h4>
+              <div class="skills-container">
+                <span class="skill-tag">English (Upper-Int)</span>
+                <span class="skill-tag">MS Office (MOS 900+)</span>
+                <span class="skill-tag">Canva</span>
+                <span class="skill-tag">Adobe AI</span>
+                <span class="skill-tag">Adobe PS</span>
+              </div>
+
+              <h4 style="margin-top: 20px; margin-bottom: 10px">
+                Professional Skills
+              </h4>
+              <div class="skills-container">
+                <span class="skill-tag">Event Planning</span>
+                <span class="skill-tag">Public Communication</span>
+                <span class="skill-tag">Content Writing</span>
+                <span class="skill-tag">Problem Solving</span>
+                <span class="skill-tag">Diplomacy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+          <!-- Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">Jan 2025 – Present</span>
+              <h3>Content Leader</h3>
+              <h4>International & Communication Club</h4>
+              <ul>
+                <li>
+                  Developed detailed project timelines & created structured
+                  communication schedules.
+                </li>
+                <li>
+                  Proofread and finalized article drafts with academic advisors.
+                </li>
+                <li>
+                  Managed social media scheduling ensuring visual consistency
+                  across platforms.
+                </li>
+                <li>
+                  Analyzed content performance for fanpages in English and
+                  Vietnamese.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">Aug 2025 – Nov 2025 (Expected)</span>
+              <h3>Admin Intern (Industrial Services)</h3>
+              <h4>Savills</h4>
+              <ul>
+                <li>
+                  Coordinated internal events and employee engagement
+                  activities.
+                </li>
+                <li>
+                  Created marketing content, EDM, social media posts, and client
+                  proposals via PowerPoint.
+                </li>
+                <li>
+                  Managed administrative tasks, contracts, and maintained
+                  large-scale company data.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">June 2024 – Oct 2024</span>
+              <h3>External Relations Member</h3>
+              <h4>Music show “Flow of Time” (487 audiences)</h4>
+              <ul>
+                <li>
+                  Drafted sponsorship proposals and conducted outreach to
+                  stakeholders.
+                </li>
+                <li>
+                  Coordinated communication with partners throughout the event.
+                </li>
+                <li>Managed guest welcoming and event-day logistics.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">Mar 2024 – Sep 2024</span>
+              <h3>Foreign Affairs Knowledge Intern</h3>
+              <h4>CEFALT</h4>
+              <ul>
+                <li>
+                  Drafted official invitation letters for high-level seminars.
+                </li>
+                <li>
+                  Coordinated attendee check-in for seminars hosted by foreign
+                  dignitaries.
+                </li>
+                <li>
+                  Supported as a teaching assistant for training programs.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT SPOTLIGHT / GALLERY -->
+    <section id="projects">
+      <div class="container project-wrapper">
+        <!-- Text Header -->
+        <div class="project-header">
+          <h2 class="project-title">SOLFEGGIO: Sound of Time</h2>
+          <br />
+          <div class="project-meta">
+            <span
+              ><i class="fas fa-user-tag"></i> Content Committee Member</span
+            >
+            <span
+              style="
+                border-left: 1px solid rgba(255, 255, 255, 0.3);
+                padding-left: 15px;
+              "
+              >Jun 2023 – Dec 2023</span
+            >
+          </div>
+          <p class="project-desc">
+            Managed key content segments for a large-scale live music program
+            with over 500 participants. I developed the full event timeline,
+            scripted bilingual content for MCs, and coordinated precise sound &
+            lighting transitions to ensure a seamless emotional flow.
+          </p>
+        </div>
+
+        <!-- Layout Bento Grid: 1 Dọc trái, Bên phải là 2 nhỏ + 1 dài -->
+        <div class="gallery-grid">
+          <!-- 1. Ảnh Dọc (MC) - Bên trái -->
+          <div class="gallery-item main-vertical" onclick="openLightbox(this)">
+            <img
+              src="https://res.cloudinary.com/dos914bk9/image/upload/v1764868048/4_dsryto.jpg"
+              alt="MC Scripting"
+            />
+            <div class="overlay">
+              <h4>MC Scripting & Hosting</h4>
+              <p>Wrote emotional scripts & maintained tone clarity</p>
+            </div>
+          </div>
+
+          <!-- 2. Ảnh Nhỏ 1 (Stage) - Phải Trên Trái -->
+          <div class="gallery-item small-box" onclick="openLightbox(this)">
+            <img
+              src="https://res.cloudinary.com/dos914bk9/image/upload/v1764867994/2_dvmezb.jpg"
+              alt="Stage Performance"
+            />
+            <div class="overlay">
+              <h4>Stage Management</h4>
+              <p>500+ Audience Engagement</p>
+            </div>
+          </div>
+
+          <!-- 3. Ảnh Nhỏ 2 (Band) - Phải Trên Phải -->
+          <div class="gallery-item small-box" onclick="openLightbox(this)">
+            <img
+              src="https://res.cloudinary.com/dos914bk9/image/upload/v1764868038/3_zdd2p9.jpg"
+              alt="Band Performance"
+            />
+            <div class="overlay">
+              <h4>Atmosphere Control</h4>
+              <p>Sound & Lighting Coordination</p>
+            </div>
+          </div>
+
+          <!-- 4. Ảnh Ngang Dài (Team) - Phải Dưới -->
+          <div class="gallery-item wide-box" onclick="openLightbox(this)">
+            <img
+              src="https://res.cloudinary.com/dos914bk9/image/upload/v1764868047/1_yiekzy.jpg"
+              alt="Team Coordination"
+            />
+            <div class="overlay">
+              <h4>Team Collaboration</h4>
+              <p>Managing technical transitions & crew flow</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates">
+      <div class="container">
+        <h2 class="section-title">Certificates & Volunteering</h2>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <i class="fas fa-certificate cert-icon"></i>
+            <div>
+              <h4>Certificate of Excellence</h4>
+              <p>Foreign Affairs Assistant, CEFALT (2024)</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="fas fa-award cert-icon"></i>
+            <div>
+              <h4>Outstanding Ambassador</h4>
+              <p>ZHub Program (2023)</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="fas fa-file-alt cert-icon"></i>
+            <div>
+              <h4>News Analysis Course</h4>
+              <p>Tuổi Trẻ Newspaper</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="fas fa-hands-helping cert-icon"></i>
+            <div>
+              <h4>Volunteer Staff</h4>
+              <p>HCMC Economic Forum 2024</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2 style="color: white; margin-bottom: 30px">Let's Work Together</h2>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>huetraaniely@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>(+84) 838 927 239</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>490 Le Van Sy, Ho Chi Minh City</span>
+          </div>
+          <div style="margin-top: 30px">
+            <a href="mailto:huetraaniely@gmail.com" class="btn">Send Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 Le Thuy Hue Tran. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // --- Scroll Reveal Animation ---
+      const observerOptions = {
+        threshold: 0.2,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".timeline-item").forEach((item) => {
+        observer.observe(item);
+      });
+
+      // --- Lightbox Functionality ---
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      function openLightbox(element) {
+        const img = element.querySelector("img");
+        lightboxImg.src = img.src;
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden"; // Prevent scrolling
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "auto"; // Restore scrolling
+      }
+
+      // Close lightbox when clicking outside image
+      lightbox.addEventListener("click", (e) => {
+        if (e.target !== lightboxImg) {
+          closeLightbox();
+        }
+      });
+
+      // --- Smooth Scroll for Safari/Old Browsers fallback (optional logic) ---
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
